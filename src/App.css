@@ -1,111 +1,438 @@
-.card:hover {
-    border-color: #999;
-    box-shadow: 1px 2px #999;
+/* ============================================
+   NFT NEON THEME — WORLD CUP JERSEY STORE
+   Purple + Orange Palette, Fully Responsive
+   ============================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --neon-purple:   #b347ff;
+  --neon-purple-2: #7c3aed;
+  --neon-orange:   #ff6b35;
+  --neon-orange-2: #ea580c;
+  --bg-dark:       #07070f;
+  --bg-card:       rgba(18, 10, 30, 0.85);
+  --bg-card-hover: rgba(28, 14, 46, 0.95);
+  --glass-border:  rgba(179, 71, 255, 0.25);
+  --glass-border-h:rgba(255, 107, 53, 0.55);
+  --text-primary:  #f0e6ff;
+  --text-muted:    rgba(200, 170, 255, 0.6);
+  --glow-purple:   0 0 18px rgba(179, 71, 255, 0.45);
+  --glow-orange:   0 0 18px rgba(255, 107, 53, 0.45);
+  --glow-sm:       0 0 8px  rgba(179, 71, 255, 0.3);
+  --radius-card:   16px;
+  --radius-btn:    8px;
 }
 
+/* ---------- Global Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding-top: 70px; /* offset for fixed navbar (~56px tall + breathing room) */
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(124, 58, 237, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(234, 88, 12,  0.09) 0%, transparent 55%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-purple), var(--neon-orange));
+  border-radius: 3px;
+}
+
+/* ============================================
+   HEADER / NAVBAR
+   ============================================ */
+header { margin-bottom: 0; } /* body padding-top handles the gap now */
+
+.navbar.bg-dark {
+  background: rgba(7, 7, 15, 0.92) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 2px 24px rgba(179, 71, 255, 0.15);
+  padding: 0.75rem 1rem;
+}
+
+.navbar-brand strong {
+  background: linear-gradient(90deg, var(--neon-purple), var(--neon-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+}
+
+.navbar-brand i { margin-right: 8px; }
+
+/* Cart badge in header */
+.counter {
+  font-size: 0.65em;
+  margin-left: 1em;
+  font-weight: 700;
+  color: var(--neon-orange);
+  text-shadow: var(--glow-orange);
+  letter-spacing: 0.3px;
+}
+
+.fas.fa-shopping-cart {
+  color: var(--neon-purple);
+  font-size: 1.1rem;
+  text-shadow: var(--glow-purple);
+}
+
+/* ============================================
+   PRODUCT CARDS
+   ============================================ */
 .card {
-    margin-bottom: 1em;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-card) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  margin-bottom: 1.5em;
+  overflow: hidden;
 }
 
-.price {
-    color: seagreen;
-    font-weight: bold;
+.card:hover {
+  border-color: var(--glass-border-h) !important;
+  box-shadow: var(--glow-orange), inset 0 0 30px rgba(255, 107, 53, 0.04);
+  transform: translateY(-4px);
 }
 
-.price:before {
-    content: 'KES';
+.card-body { padding: 1.25rem 1rem; }
+
+.card-title {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
 }
 
+/* Jersey image */
 .shirt {
-    margin-bottom: 10px;
-    width: 200px;
+  width: 160px;
+  max-width: 100%;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 16px rgba(179, 71, 255, 0.3));
+  transition: filter 0.25s ease, transform 0.25s ease;
+  border-radius: 6px;
 }
 
-.stepper-input{
-    display: flex;
-    display: -webkit-flex;
-    color: #222;
-    max-width: 120px;
-    margin: 10px auto;
-    text-align: center;
+.card:hover .shirt {
+  filter: drop-shadow(0 6px 22px rgba(255, 107, 53, 0.45));
+  transform: scale(1.04);
 }
 
-header {
-    margin-bottom: 50px;
+/* Price */
+.price {
+  background: linear-gradient(90deg, var(--neon-purple), var(--neon-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 0.5rem;
 }
 
-.shirtCart {
-    width: 25px;
+.price::before {
+  content: 'KES ';
 }
 
+/* ============================================
+   STEPPER (quantity control)
+   ============================================ */
+.stepper-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 130px;
+  margin: 10px auto;
+  gap: 8px;
+}
+
+.increment,
+.decrement {
+  height: 28px;
+  width: 28px;
+  border: 1.5px solid var(--neon-purple);
+  text-align: center;
+  border-radius: 50%;
+  color: var(--neon-purple);
+  font-size: 20px;
+  line-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+  background: transparent;
+  box-shadow: var(--glow-sm);
+}
+
+.increment:hover,
+.decrement:hover {
+  color: var(--neon-orange);
+  border-color: var(--neon-orange);
+  box-shadow: var(--glow-orange);
+}
+
+.increment:active,
+.decrement:active {
+  background: var(--neon-orange);
+  color: #fff;
+  border-color: var(--neon-orange);
+}
+
+.quantity {
+  height: 28px;
+  width: 50px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid var(--glass-border);
+  background: rgba(179, 71, 255, 0.08);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.18s;
+}
+
+.quantity:focus {
+  border-color: var(--neon-purple);
+  box-shadow: var(--glow-sm);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+/* ADD TO CART */
 .add {
-    text-transform: uppercase;
-    font-size: 0.8em;
-    font-weight: bold;
-    color: white;
-}
-
-.checkout {
-    text-transform: uppercase;
-    font-size: 0.8em;
-    font-weight: bold;
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 20px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--neon-purple-2), var(--neon-purple));
+  border: none !important;
+  border-radius: var(--radius-btn) !important;
+  box-shadow: var(--glow-purple);
+  transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 .add:hover {
-    background-color: deepskyblue;
-    border-color: deepskyblue;
+  background: linear-gradient(135deg, var(--neon-orange-2), var(--neon-orange)) !important;
+  box-shadow: var(--glow-orange) !important;
+  transform: scale(1.04);
 }
 
-tr {
-    text-align: center;
+.add:active { transform: scale(0.97); }
+
+/* CHECKOUT */
+.checkout {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 10px 28px;
+  background: linear-gradient(135deg, var(--neon-orange-2), var(--neon-orange)) !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: var(--radius-btn) !important;
+  box-shadow: var(--glow-orange);
+  transition: all 0.2s ease;
+}
+
+.checkout:hover {
+  background: linear-gradient(135deg, var(--neon-purple-2), var(--neon-purple)) !important;
+  box-shadow: var(--glow-purple);
+  transform: scale(1.03);
+}
+
+/* Remove button in cart */
+.btn-secondary.btn-sm {
+  background: transparent !important;
+  border: 1px solid rgba(255, 107, 53, 0.4) !important;
+  color: var(--neon-orange) !important;
+  border-radius: 6px !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: all 0.18s;
+}
+
+.btn-secondary.btn-sm:hover {
+  background: rgba(255, 107, 53, 0.15) !important;
+  border-color: var(--neon-orange) !important;
+  box-shadow: var(--glow-orange);
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+.modal-content {
+  background: rgba(10, 6, 20, 0.97) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-card) !important;
+  backdrop-filter: blur(20px);
+  color: var(--text-primary);
+  box-shadow: var(--glow-purple), 0 20px 60px rgba(0,0,0,0.6);
 }
 
 .modal-header {
-    border-bottom: 0px;
+  border-bottom: 1px solid var(--glass-border) !important;
+  padding-bottom: 0.75rem;
 }
 
-.counter {
-    font-size: 0.6em;
-    margin-left: 1em;
-    font-weight: bold;
+.modal-title {
+  background: linear-gradient(90deg, var(--neon-purple), var(--neon-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 1.1rem;
 }
 
-
-.increment,
-.decrement{
-        height: 24px;
-        width: 24px;
-        border: 1px solid #222;
-        text-align: center;
-        box-sizing: border-box;
-        border-radius: 50%;
-        text-decoration: none;
-        color: #222;
-        font-size: 24px;
-        line-height: 22px;
-        display: inline-block;
-        cursor: pointer;
-    }
-
-.decrement:hover,
-.increment:hover {
-    color: green;
+.close, .btn-close {
+  color: var(--text-muted) !important;
+  opacity: 0.7;
+  filter: invert(1);
 }
 
-.decrement:active,
-.increment:active {
-    background-color: green;
-    color: white;
+.close:hover { opacity: 1; }
+
+/* ============================================
+   SHOPPING CART TABLE
+   ============================================ */
+#shoppingCart .table {
+  color: var(--text-primary) !important;
+  border-color: var(--glass-border);
 }
 
+#shoppingCart .table thead th {
+  color: var(--neon-purple);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--glass-border) !important;
+  white-space: nowrap;
+}
 
-.quantity{
-        height: 24px;
-        width: 48px;
-        text-align: center;
-        margin: 0 12px;
-        border-radius: 2px;
-        border: 1px solid #222;
+#shoppingCart .table tbody tr {
+  border-color: rgba(179, 71, 255, 0.1);
+  transition: background 0.15s;
+}
 
-    }
+#shoppingCart .table tbody tr:hover {
+  background: rgba(179, 71, 255, 0.06);
+}
 
+#shoppingCart .table td,
+#shoppingCart .table th {
+  vertical-align: middle;
+  border-color: rgba(179, 71, 255, 0.1) !important;
+  font-size: 0.87rem;
+  text-align: center;
+}
+
+#shoppingCart tfoot td {
+  border-top: 1px solid var(--glass-border) !important;
+  padding-top: 1rem;
+  font-weight: 700;
+  color: var(--neon-orange);
+  font-size: 0.95rem;
+}
+
+.shirtCart {
+  width: 36px;
+  border-radius: 4px;
+  filter: drop-shadow(0 2px 6px rgba(179, 71, 255, 0.25));
+}
+
+/* ============================================
+   FOOTER LINKS
+   ============================================ */
+hr { border-color: var(--glass-border); }
+
+footer p, .container p {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+a {
+  color: var(--neon-purple);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a:hover {
+  color: var(--neon-orange);
+  text-decoration: underline;
+}
+
+/* ============================================
+   RESPONSIVE — Tablet (≤ 768px)
+   ============================================ */
+@media (max-width: 768px) {
+  body { padding-top: 62px; }
+  .navbar-brand strong { font-size: 0.95rem; }
+
+  .counter { display: block; margin-left: 0; margin-top: 2px; }
+
+  .card { margin-bottom: 1rem; }
+
+  .shirt { width: 120px; }
+
+  .modal-dialog { margin: 0.5rem; }
+
+  #shoppingCart .table thead th,
+  #shoppingCart .table td { font-size: 0.72rem; padding: 6px 4px; }
+
+  .shirtCart { width: 28px; }
+}
+
+/* ============================================
+   RESPONSIVE — Mobile (≤ 480px)
+   ============================================ */
+@media (max-width: 480px) {
+  body { padding-top: 56px; }
+  header { margin-bottom: 0; }
+
+  .navbar-brand strong { font-size: 0.85rem; letter-spacing: 0; }
+
+  .shirt { width: 100px; }
+
+  .price { font-size: 1rem; }
+
+  .card-title { font-size: 0.8rem; letter-spacing: 1px; }
+
+  .add { font-size: 0.7rem; padding: 7px 14px; }
+
+  .stepper-input { max-width: 110px; }
+
+  .increment, .decrement { height: 24px; width: 24px; font-size: 17px; }
+
+  .quantity { width: 40px; height: 24px; font-size: 0.8rem; }
+
+  /* Stack cart table on very small screens */
+  #shoppingCart .table { font-size: 0.68rem; }
+  #shoppingCart .table thead th { font-size: 0.62rem; letter-spacing: 0.5px; }
+}
